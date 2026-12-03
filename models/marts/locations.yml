@@ -7,6 +7,9 @@ models:
     agg_time_dimension: opened_date
     columns:
       - name: location_id
+        data_tests:
+          - not_null
+          - unique
         entity:
           type: primary
           name: location
@@ -14,6 +17,8 @@ models:
         dimension:
           type: categorical
       - name: opened_date
+        data_tests:
+          - not_null
         granularity: day
         dimension:
           type: time
