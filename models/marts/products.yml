@@ -6,10 +6,15 @@ models:
       enabled: true
     columns:
       - name: product_id
+        data_tests:
+          - not_null
+          - unique
         entity:
           type: primary
           name: product
       - name: product_name
+        data_tests:
+          - not_null
         dimension:
           type: categorical
       - name: product_type

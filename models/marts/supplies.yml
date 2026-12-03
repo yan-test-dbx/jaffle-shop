@@ -4,15 +4,32 @@ models:
       Supplies dimension table. The grain of the table is one row per supply and product combination.
     semantic_model:
       enabled: true
+    data_tests:
+      - dbt_utils.unique_combination_of_columns:
+          arguments:
+            combination_of_columns:
+              - supply_id
+              - product_id
     columns:
       - name: supply_uuid
+        data_tests:
+          - not_null
+          - unique
         entity:
           type: primary
           name: supply
       - name: supply_id
+        data_tests:
+          - not_null
         dimension:
           type: categorical
       - name: product_id
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('products')
+                field: product_id
         dimension:
           type: categorical
       - name: supply_name
